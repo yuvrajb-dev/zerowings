@@ -1,0 +1,110 @@
+.custom-product-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 34px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease,
+              box-shadow 0.45s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft top-left light + cyan hover halo */
+.custom-product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(0, 168, 168, 0.08), transparent 55%),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.03), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.custom-product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 168, 168, 0.3);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45),
+              0 0 30px rgba(0, 168, 168, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.custom-product-card:hover::before {
+  opacity: 1;
+}
+
+.custom-product-card-icon-wrapper {
+  width: 38%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(0, 168, 168, 0.06), rgba(255, 255, 255, 0.02) 75%);
+  border: 1px solid var(--hairline);
+  padding: 10px;
+  box-sizing: border-box;
+  transition: border-color 0.45s ease;
+}
+
+.custom-product-card:hover .custom-product-card-icon-wrapper {
+  border-color: rgba(0, 168, 168, 0.25);
+}
+
+.custom-product-card-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.custom-product-card-title {
+  font-family: var(--font-display);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.custom-product-card-description {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .custom-product-card {
+    padding: 18px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .custom-product-card-icon-wrapper {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 4px;
+    padding: 6px;
+  }
+
+  .custom-product-card-title {
+    font-size: 1rem;
+  }
+
+  .custom-product-card-description {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+}

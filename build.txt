@@ -1,0 +1,130 @@
+﻿node.exe : (node:20128) 
+ExperimentalWarning: 
+CommonJS module 
+C:\Program Files\nodejs\no
+de_modules\npm\node_module
+s\debug\src\node.js is 
+loading ES Module 
+C:\Program Files\nodejs\no
+de_modules\npm\node_module
+s\supports-color\index.js 
+using require().
+At C:\Program 
+Files\nodejs\npx.ps1:29 
+char:3
++   & $NODE_EXE 
+$NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: ((  
+  node:20128) Ex...sing   
+  require().:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+Support for loading ES 
+Module in require() is an 
+experimental feature and 
+might change at any time
+(Use `node 
+--trace-warnings ...` to 
+show where the warning 
+was created)
+[36mvite v8.0.2 [32mbuilding client environment for production...[36m[39m
+[2K
+transforming...Γ£ô 38 modules transformed.
+[31mΓ£ù[39m Build 
+failed in 134ms
+[31merror during build:
+[31mBuild failed with 1 
+error:
+
+[31m[UNRESOLVED_IMPORT] 
+Error:[0m Could not 
+resolve './ContactUs.css' 
+in src/ContactUs.jsx
+   [38;5;246mΓò¡[0m[38;
+5;246mΓöÇ[0m[38;5;246m[
+[0m src/ContactUs.jsx:3:8 
+[38;5;246m][0m
+   [38;5;246mΓöé[0m
+ [38;5;246m3 Γöé[0m [38
+;5;249mi[0m[38;5;249mm[
+0m[38;5;249mp[0m[38;5;2
+49mo[0m[38;5;249mr[0m[
+38;5;249mt[0m[38;5;249m 
+[0m"./ContactUs.css"[38;
+5;249m;[0m
+ [38;5;240m  Γöé[0m     
+   ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö
+ÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓ
+öÇ  
+ [38;5;240m  Γöé[0m     
+           Γò░ΓöÇΓöÇΓöÇΓöÇ
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ Module 
+not found.
+ [38;5;240m  Γöé[0m 
+ [38;5;240m  Γöé[0m 
+[38;5;115mHelp[0m: 
+'src/ContactUs.jsx' is 
+imported by the following 
+path:
+ [38;5;240m  Γöé[0m     
+    - src/ContactUs.jsx
+ [38;5;240m  Γöé[0m     
+    - src/App.jsx
+ [38;5;240m  Γöé[0m     
+    - src/main.jsx
+ [38;5;240m  Γöé[0m     
+    - index.html
+[38;5;246mΓöÇΓöÇΓöÇΓò»[0
+m
+[31m
+    at aggregateBindingErr
+orsIntoJsError (file:///C:
+/Users/yuvra/Desktop/New%2
+0folder/zerowings/node_mod
+ules/rolldown/dist/shared/
+error-D8cGyrC7.mjs:48:18)
+    at 
+unwrapBindingResult (file:
+///C:/Users/yuvra/Desktop/
+New%20folder/zerowings/nod
+e_modules/rolldown/dist/sh
+ared/error-D8cGyrC7.mjs:18
+:128)
+    at #build (file:///C:/
+Users/yuvra/Desktop/New%20
+folder/zerowings/node_modu
+les/rolldown/dist/shared/r
+olldown-build-CL9PyQ2E.mjs
+:3313:34)
+    at async 
+buildEnvironment (file:///
+C:/Users/yuvra/Desktop/New
+%20folder/zerowings/node_m
+odules/vite/dist/node/chun
+ks/node.js:32829:64)
+    at async Object.build 
+(file:///C:/Users/yuvra/De
+sktop/New%20folder/zerowin
+gs/node_modules/vite/dist/
+node/chunks/node.js:33251:
+19)
+    at async 
+Object.buildApp (file:///C
+:/Users/yuvra/Desktop/New%
+20folder/zerowings/node_mo
+dules/vite/dist/node/chunk
+s/node.js:33248:153)
+    at async 
+CAC.<anonymous> (file:///C
+:/Users/yuvra/Desktop/New%
+20folder/zerowings/node_mo
+dules/vite/dist/node/cli.j
+s:778:3) {
+  errors: [Getter/Setter]
+}[39m

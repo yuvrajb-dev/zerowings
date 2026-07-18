@@ -1,0 +1,716 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120vh;
+  padding: 20px;
+}
+
+.hero-title {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.products-section1 {
+  padding: clamp(96px, 12vw, 160px) 10%;
+  background-color: transparent;
+  border-top: 1px solid var(--hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient glow behind the featured fleet */
+.products-section1::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -15%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 168, 168, 0.06), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Asymmetric right-aligned header with hairline rule */
+.products-header1 {
+  max-width: 1100px;
+  margin: 0 auto 72px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.products-header1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+  width: min(34%, 380px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--hairline-strong), transparent);
+}
+
+.products-subtitle1 {
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.products-title1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.products-grid1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: min(820px, 90%);
+  margin: 0 auto;
+  gap: clamp(24px, 4vw, 60px);
+  position: relative;
+  z-index: 1;
+}
+
+.product-card1 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s ease,
+              border-color 0.5s ease;
+}
+
+.product-card1:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 168, 168, 0.35);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55),
+              0 0 40px rgba(0, 168, 168, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.product-image1 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Ensures the image completely occupies the card */
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card1:hover .product-image1 {
+  transform: scale(1.07);
+  /* slight zoom on hover */
+}
+
+/* Hover Overlay for 'Know More' */
+.product-overlay1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(7, 10, 16, 0.85), rgba(7, 10, 16, 0.45));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.product-card1:hover .product-overlay1 {
+  opacity: 1;
+}
+
+.know-more-btn1 {
+  padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 30px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translateY(20px);
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card1:hover .know-more-btn1 {
+  transform: translateY(0);
+}
+
+.know-more-btn1:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0, 168, 168, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .products-grid1 {
+    grid-template-columns: 1fr;
+    max-width: min(340px, 80%);
+    gap: 28px;
+  }
+
+  .products-section1 {
+    padding: 72px 20px;
+  }
+
+  .products-header1 {
+    text-align: center;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .products-header1::after {
+    display: none;
+  }
+
+  .products-title1 {
+    font-size: 2rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .products-title1 {
+    font-size: 1.6rem;
+  }
+
+  .products-section1 {
+    padding: 48px 15px;
+  }
+
+  .products-grid1 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  .product-card1 {
+    border-radius: 12px;
+  }
+
+  .know-more-btn1 {
+    padding: 8px 16px;
+    font-size: 0.7rem;
+  }
+}
+
+/* iPhone SE and similar (375px) */
+@media (max-width: 390px) {
+  .hero-section {
+    min-height: 20vh;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .products-section1 {
+    padding: 36px 12px;
+  }
+
+  .products-grid1 {
+    gap: 12px;
+  }
+
+  .product-card1 {
+    border-radius: 10px;
+  }
+
+  .know-more-btn1 {
+    padding: 6px 12px;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* --- Premium Footer Marquee --- */
+.home-footer {
+  width: 100%;
+  padding: clamp(90px, 11vw, 140px) 0 clamp(100px, 12vw, 150px) 0;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  /* Premium dark radial gradient background */
+  background: radial-gradient(circle at top center, #131c2b 0%, #0b1119 70%, #070a10 100%);
+  color: #fff;
+  border-top: 1px solid var(--hairline);
+}
+
+.home-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 168, 168, 0.5), transparent);
+}
+
+.home-footer-header {
+  margin-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-subtitle {
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  /* Subtle gradient text */
+  background: linear-gradient(to right, #ffffff, #a0aec0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.logo-marquee {
+  --marquee-gap: clamp(32px, 5vw, 80px);
+  --marquee-duration: 36s;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  /* Softer fade edges for a more premium look */
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Each group shifts by exactly its own width (-100%), so the second identical
+   group lands where the first started — a seamless loop with no measured pixels. */
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+  animation: logo-marquee-scroll var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+@keyframes logo-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Pause animation on hover */
+.logo-marquee:hover .logo-marquee-group {
+  animation-play-state: paused;
+}
+
+/* index.css globally freezes animations under reduced motion (0.01ms, 1 iteration);
+   the marquee must keep scrolling, so re-assert its timing with higher specificity. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-group {
+    animation-duration: var(--marquee-duration) !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* Make logos look like premium floating cards */
+.collab-logo {
+  flex: 0 0 auto;
+  width: clamp(170px, 24vw, 250px);
+  height: clamp(84px, 12vw, 120px);
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.95);
+  padding: clamp(12px, 2vw, 20px) clamp(18px, 3vw, 30px);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: grayscale(20%);
+}
+
+.collab-logo:hover {
+  transform: translateY(-8px) scale(1.02);
+  filter: grayscale(0%);
+  box-shadow: 0 20px 40px rgba(0, 168, 168, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* --- NEW HERO SECTION --- */
+.new-hero-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #0b1119;
+}
+
+/* --- SCROLLYTELLING COMPONENT --- */
+.home-canvas-scroll-container {
+  height: 400vh;
+  position: relative;
+  width: 100%;
+}
+
+.home-sticky-canvas-wrapper {
+  position: sticky;
+  top: 100px; /* Below the 100px navbar */
+  height: calc(100vh - 100px);
+  width: 100%;
+  overflow: hidden;
+  background-color: #0b1119;
+}
+
+/* Adjust for responsive navbar heights */
+@media screen and (max-width: 1024px) {
+  .home-sticky-canvas-wrapper {
+    top: 80px;
+    height: calc(100vh - 80px);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .home-sticky-canvas-wrapper {
+    top: 70px;
+    height: calc(100vh - 70px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .home-sticky-canvas-wrapper {
+    top: 60px;
+    height: calc(100vh - 60px);
+  }
+}
+
+.home-frames-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image crops instead of squeezing */
+  object-position: center top; /* Keep the top in frame, crop from the bottom */
+  display: block;
+}
+
+/* Gradient fade underneath the canvas to seamlessly transition to text container */
+.hero-scrolly-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(60px, 15vw, 200px);
+  background: linear-gradient(to bottom, transparent, #0b1119);
+  pointer-events: none;
+}
+
+.hero-content-block {
+  text-align: center;
+  color: #fff;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #0b1119 0%, #070a10 100%);
+  padding: 48px 20px 110px 20px;
+  gap: 28px;
+  margin-top: -10px; /* Strong negative margin to force overlap and hide ANY subpixel or video edge bleed */
+  box-shadow: 0 -10px 20px #0b1119; /* Adds a dark shadow to blend the edge completely */
+  position: relative;
+  z-index: 15;
+}
+
+/* Kicker chip above the hero title */
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  border-radius: 40px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hero-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.9);
+  animation: kickerPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes kickerPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hero-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 55%, #8b96a5 130%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-description {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  color: #c4cad0;
+  margin: 0;
+  max-width: 650px;
+}
+
+.hero-cta-btn {
+  margin-top: 10px;
+  padding: 17px 40px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: #fff;
+  background-color: var(--accent); /* cyan accent */
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 168, 168, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Shine sweep */
+.hero-cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.6s ease;
+}
+
+.hero-cta-btn:hover {
+  background-color: #00baba;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 168, 168, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.hero-cta-btn:hover::before {
+  left: 100%;
+}
+
+.cta-arrow {
+  transition: transform 0.3s ease;
+}
+
+.hero-cta-btn:hover .cta-arrow {
+  transform: translateX(5px);
+}
+
+/* Adjustments to ensure text fits on tablets and mobile screens */
+@media (max-width: 1024px) {
+  .hero-content-block {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content-block {
+    gap: 14px;
+    padding: 28px 15px 70px 15px;
+  }
+  .hero-main-title {
+    font-size: 1.9rem;
+  }
+  .hero-description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .hero-cta-btn {
+    padding: 11px 26px;
+    font-size: 0.95rem;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content-block {
+    gap: 10px;
+    padding: 16px 10px 48px 10px;
+  }
+  .hero-main-title {
+    font-size: 1.4rem;
+  }
+  .hero-description {
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .hero-cta-btn {
+    padding: 9px 20px;
+    font-size: 0.8rem;
+    margin-top: 5px;
+  }
+}
+
+
+/* --- UAV SYSTEMS SECTION --- */
+.uav-systems-section {
+  padding: clamp(80px, 10vw, 140px) 5%;
+  background-color: #0b1119; /* dark navy to match the gradient bottom */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid var(--hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient glow behind the systems grid */
+.uav-systems-section::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -15%;
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, rgba(0, 168, 168, 0.05), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Asymmetric left-aligned header with hairline rule */
+.uav-systems-header {
+  width: 100%;
+  max-width: 1000px;
+  text-align: left;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.uav-systems-header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  width: min(34%, 380px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hairline-strong));
+}
+
+.uav-subtitle {
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.uav-title {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.uav-systems-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive constraints for UAV grid */
+@media (max-width: 768px) {
+  .uav-systems-grid {
+    gap: 16px;
+  }
+
+  .uav-systems-header {
+    text-align: center;
+    align-items: center;
+    margin-bottom: 44px;
+  }
+
+  .uav-systems-header::after {
+    display: none;
+  }
+}

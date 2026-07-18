@@ -1,0 +1,377 @@
+/* ===== Gallery Section ===== */
+.gallery-section {
+  padding: 60px clamp(24px, 5vw, 80px) 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Heading */
+
+
+.gallery-heading .heading-our {
+  color: #ff6b2b;
+}
+
+.gallery-heading .heading-works {
+  color: #00e5cc;
+}
+
+/* ===== Slider Container ===== */
+.gallery-slider-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gallery-slider-viewport {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  position: relative;
+  overflow: visible;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+/* ===== Individual Slide ===== */
+/* Slides are 52% wide and centered, so the rotated neighbours stay visible
+   beside the active slide instead of hiding behind a full-width one. */
+.gallery-slide {
+  position: absolute;
+  top: 9%;
+  left: 24%;
+  width: 52%;
+  height: 82%;
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity 0.65s cubic-bezier(0.25, 0.8, 0.25, 1),
+              filter 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+  cursor: pointer;
+  transform-origin: center center;
+}
+
+.gallery-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Slide Positions --- */
+
+/* Center (Active) */
+.gallery-slide.slide-center {
+  transform: translateZ(140px) rotateY(0deg) scale(1);
+  opacity: 1;
+  z-index: 10;
+  filter: brightness(1);
+}
+
+/* Left side (previous) */
+.gallery-slide.slide-left {
+  transform: translateX(-45%) translateZ(-140px) rotateY(38deg) scale(0.94);
+  opacity: 0.9;
+  z-index: 6;
+  filter: brightness(0.7);
+}
+
+/* Right side (next) */
+.gallery-slide.slide-right {
+  transform: translateX(45%) translateZ(-140px) rotateY(-38deg) scale(0.94);
+  opacity: 0.9;
+  z-index: 6;
+  filter: brightness(0.7);
+}
+
+/* Far left */
+.gallery-slide.slide-far-left {
+  transform: translateX(-85%) translateZ(-280px) rotateY(38deg) scale(0.88);
+  opacity: 0.7;
+  z-index: 3;
+  filter: brightness(0.5) blur(1px);
+}
+
+/* Far right */
+.gallery-slide.slide-far-right {
+  transform: translateX(85%) translateZ(-280px) rotateY(-38deg) scale(0.88);
+  opacity: 0.7;
+  z-index: 3;
+  filter: brightness(0.5) blur(1px);
+}
+
+/* Hidden (not visible at all) */
+.gallery-slide.slide-hidden {
+  transform: translateZ(-450px) scale(0.6);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(0.3);
+}
+
+/* index.css globally collapses transitions to 0.01ms under reduced motion;
+   keep the coverflow glide and lightbox fade working regardless. */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-slide {
+    transition-duration: 0.65s !important;
+  }
+  .gallery-lightbox-overlay {
+    transition-duration: 0.4s !important;
+  }
+  .gallery-lightbox-content {
+    transition-duration: 0.45s, 0.35s !important;
+  }
+}
+
+/* ===== Slide Indicators ===== */
+.gallery-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.gallery-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: background 0.4s ease, transform 0.3s ease;
+  padding: 0;
+}
+
+.gallery-indicator:hover {
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(1.2);
+}
+
+.gallery-indicator.active {
+  background: #00e5cc;
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(0, 229, 204, 0.5);
+}
+
+/* ===== Lightbox Modal ===== */
+.gallery-lightbox-overlay {
+  /* Keep --lightbox-nav-h in sync with .navbar-container heights in Navbar.css */
+  --lightbox-nav-h: 100px;
+  --lightbox-pad: 24px;
+  position: fixed;
+  inset: 0;
+  /* One below the navbar (9999) so the bar stays visible above the backdrop */
+  z-index: 9998;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--lightbox-nav-h) + var(--lightbox-pad)) var(--lightbox-pad)
+    var(--lightbox-pad);
+  background: rgba(6, 10, 16, 0);
+  transition: background 0.4s ease, opacity 0.4s ease;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  /* No scroll chaining or touch panning may reach the page underneath */
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.gallery-lightbox-overlay.lightbox-open {
+  background: rgba(6, 10, 16, 0.95);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.gallery-lightbox-content {
+  position: relative;
+  max-width: min(1200px, 100%);
+  max-height: 100%;
+  transform: scale(0.92) translateY(12px);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.35s ease;
+  cursor: default;
+}
+
+.gallery-lightbox-overlay.lightbox-open .gallery-lightbox-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.gallery-lightbox-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--lightbox-nav-h) - (var(--lightbox-pad) * 2));
+  max-height: calc(100dvh - var(--lightbox-nav-h) - (var(--lightbox-pad) * 2));
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(10, 14, 20, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.gallery-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: scale(1.08);
+}
+
+/* Suppress the global :focus-visible outline (index.css) — mouse/tap clicks
+   and the autoFocus on open must never flash a ring. */
+.gallery-lightbox-close:focus,
+.gallery-lightbox-close:focus-visible {
+  outline: none;
+}
+
+/* Keyboard focus keeps a visible affordance — a soft glass glow instead */
+.gallery-lightbox-close:focus-visible {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+}
+
+/* Track the navbar height breakpoints (see Navbar.css — DO NOT CHANGE markers) */
+@media (max-width: 1024px) {
+  .gallery-lightbox-overlay {
+    --lightbox-nav-h: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-lightbox-overlay {
+    --lightbox-nav-h: 70px;
+    --lightbox-pad: 16px;
+  }
+
+  .gallery-lightbox-close {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-lightbox-overlay {
+    --lightbox-nav-h: 60px;
+    --lightbox-pad: 12px;
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 930px) {
+  .gallery-heading {
+    font-size: 32px;
+    margin-bottom: 35px;
+  }
+
+  .gallery-slider-wrapper {
+    max-width: 90vw;
+  }
+}
+
+@media (max-width: 1000px) {
+  .gallery-section {
+    padding: 40px 50px 60px;
+  }
+
+  .gallery-heading {
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+  }
+
+  .gallery-slider-wrapper {
+    max-width: 95vw;
+  }
+
+  .gallery-indicators {
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .gallery-indicator {
+    width: 8px;
+    height: 8px;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .gallery-section {
+    padding: 30px 20px 40px;
+  }
+
+  .gallery-slider-wrapper {
+    max-width: 100%;
+  }
+
+  .gallery-slider-viewport {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    aspect-ratio: auto;
+    height: auto;
+    perspective: none;
+    transform-style: flat;
+  }
+
+  .gallery-slide,
+  .gallery-slide.slide-center,
+  .gallery-slide.slide-left,
+  .gallery-slide.slide-right,
+  .gallery-slide.slide-far-left,
+  .gallery-slide.slide-far-right,
+  .gallery-slide.slide-hidden {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    pointer-events: auto !important;
+    z-index: auto !important;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .gallery-slide img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .gallery-indicators {
+    display: none;
+  }
+}

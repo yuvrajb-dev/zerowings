@@ -1,0 +1,386 @@
+/* ============================================
+   ZEROWINGS AEROSPACE — GLOBAL DESIGN SYSTEM
+   ============================================ */
+
+:root {
+  /* Brand accent — signature cyan */
+  --accent: #00a8a8;
+  --accent-bright: #00d9ff;
+  --accent-glow: rgba(0, 168, 168, 0.35);
+  --accent-soft: rgba(0, 168, 168, 0.12);
+
+  /* Surfaces */
+  --bg-deep: #0b1119;
+  --bg-deeper: #070a10;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+
+  /* Hairlines & borders */
+  --hairline: rgba(255, 255, 255, 0.05);
+  --hairline-strong: rgba(255, 255, 255, 0.1);
+
+  /* Typography */
+  --font-display: 'Clash Display', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --text-dim: #9aa4b2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-deep);
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Ambient radial lighting layer — sits above body bg, below all content */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 168, 168, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 110%, rgba(0, 217, 255, 0.04), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 8% 55%, rgba(255, 255, 255, 0.02), transparent 55%);
+}
+
+/* Subtle film-grain noise for physical depth */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Premium display typography for all headings */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+::selection {
+  background: rgba(0, 168, 168, 0.4);
+  color: #fff;
+}
+
+/* Accessible focus ring — keyboard navigation only */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Masked-line container for SplitText title reveals */
+.reveal-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Route-change transition — opacity only, so position: sticky
+   inside (the scroll-video) is never affected */
+.route-fade {
+  animation: routeFadeIn 0.5s ease both;
+}
+
+@keyframes routeFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Slim custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deeper);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  border: 2px solid var(--bg-deeper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 168, 168, 0.5);
+}
+
+#root {
+  width: 100%;
+}
+
+.app-main {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Offset for fixed navbar */
+.main-content-padded {
+  padding-top: 100px;
+  width: 100%;
+  flex: 1;
+}
+
+@media screen and (max-width: 1024px) {
+  .main-content-padded { padding-top: 80px; }
+}
+
+@media screen and (max-width: 768px) {
+  .main-content-padded { padding-top: 70px; }
+}
+
+@media screen and (max-width: 480px) {
+  .main-content-padded { padding-top: 60px; }
+}
+
+/* Sections */
+.hero-section {
+  min-height: calc(100vh - 85px);
+  /* Full height minus navbar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.section {
+  min-height: 60vh;
+  padding: clamp(80px, 10vw, 140px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-section {
+  padding: 40px;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid var(--hairline);
+  margin-top: auto;
+}
+
+/* Mobile responsive globals */
+@media (max-width: 480px) {
+  .hero-section {
+    min-height: calc(100vh - 60px);
+  }
+
+  .section {
+    padding: 48px 16px;
+  }
+
+  .footer-section {
+    padding: 20px;
+  }
+}
+
+/* ============================================
+   BRANDED LOADERS
+   ============================================ */
+
+/* Reusable orbital mark — counter-rotating arcs around a pulsing core.
+   Used by the page loader and the scroll-video buffering overlay. */
+.zw-loader {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.zw-loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.zw-loader-ring--outer {
+  inset: 0;
+  border-top-color: var(--accent-bright);
+  border-right-color: rgba(0, 217, 255, 0.15);
+  filter: drop-shadow(0 0 6px rgba(0, 217, 255, 0.45));
+  animation: zwSpin 1.1s linear infinite;
+}
+
+.zw-loader-ring--inner {
+  inset: 10px;
+  border-bottom-color: var(--accent);
+  border-left-color: rgba(0, 168, 168, 0.15);
+  animation: zwSpin 1.6s linear infinite reverse;
+}
+
+.zw-loader-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  animation: zwCorePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes zwSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes zwCorePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.5); opacity: 1; }
+  50%      { box-shadow: 0 0 0 9px rgba(0, 217, 255, 0); opacity: 0.55; }
+}
+
+/* Full-page route loader */
+.page-loader {
+  min-height: 70vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  /* Fade in after a short beat so fast route loads never flash the loader */
+  opacity: 0;
+  animation: pageLoaderIn 0.5s ease 0.15s forwards;
+}
+
+@keyframes pageLoaderIn {
+  to { opacity: 1; }
+}
+
+.page-loader-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 10px;
+  text-indent: 10px;
+  /* Light sweep across the wordmark */
+  background: linear-gradient(100deg, #5c6675 40%, #ffffff 50%, #5c6675 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: zwShimmer 2.6s linear infinite;
+}
+
+.page-loader-tagline {
+  font-size: 0.58rem;
+  letter-spacing: 6px;
+  text-indent: 6px;
+  color: var(--accent-bright);
+  -webkit-text-fill-color: var(--accent-bright);
+  opacity: 0.85;
+}
+
+@keyframes zwShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Indeterminate sweep bar */
+.page-loader-bar {
+  position: relative;
+  width: min(220px, 42vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.page-loader-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent-bright), var(--accent));
+  animation: zwSweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes zwSweep {
+  from { transform: translateX(-110%); }
+  to   { transform: translateX(360%); }
+}
+
+/* The global reduced-motion rule below collapses all animations to 0.01ms;
+   a frozen loader reads as a hang, so keep loader motion alive. */
+@media (prefers-reduced-motion: reduce) {
+  .zw-loader-ring--outer {
+    animation-duration: 1.1s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .zw-loader-ring--inner {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .zw-loader-core {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .page-loader {
+    animation-duration: 0.5s !important;
+  }
+  .page-loader-wordmark {
+    animation-duration: 2.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .page-loader-bar::after {
+    animation-duration: 1.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* Global Image Lazy Loading Placeholder */
+img {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  color: transparent;
+}
+
+img.img-loaded {
+  background: none;
+  animation: none;
+  color: inherit;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Accessibility: honor reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

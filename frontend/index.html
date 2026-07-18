@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml"  href="/src/assets/zw_icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Start downloading the home hero scroll-video at HTML-parse time —
+      // before the JS bundle, stylesheets, and fonts are even requested.
+      // src/utils/videoCache.js adopts this exact promise, so the file is
+      // still downloaded exactly once. The URL pick and 768px breakpoint
+      // MUST stay in sync with src/utils/homeVideos.js.
+      (function () {
+        if (window.location.pathname !== '/' || typeof window.fetch !== 'function') return;
+        var url = window.innerWidth <= 768
+          ? '/Mobile_Res_Product/Home_Res.mp4'
+          : '/Desktop_View_Product/Home_Desktop.mp4';
+        var promise = window.fetch(url, { priority: 'high' }).then(function (res) {
+          if (!res.ok) throw new Error('Video preload failed (' + res.status + '): ' + url);
+          return res.blob();
+        });
+        // Pre-register a handler so a failure before adoption never surfaces
+        // as an unhandled rejection; videoCache re-fetches on adoption failure.
+        promise.catch(function () {});
+        window.__zwHomeVideoPreload = { url: url, promise: promise };
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+    <!-- NOTE: do not add a <link rel="preload"> for the scroll videos.
+         Chrome cannot reliably match an in-flight preload to the app's
+         fetch(), which makes the video download twice (or three times) on
+         real network speeds. The early download is instead the inline
+         script above, whose promise is adopted by the shared videoCache,
+         which guarantees a single request. -->
+    <title>zerowings</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+/* Custom cursor layer — fixed, outside content flow, never intercepts input */
+.cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 100000;
+  pointer-events: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-dot.cursor-visible,
+.cursor-ring.cursor-visible {
+  opacity: 1;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--accent-bright, #00d9ff);
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.7);
+}
+
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1.5px solid rgba(0, 168, 168, 0.55);
+  transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease,
+              margin 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.cursor-ring.cursor-hovering {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: rgba(0, 217, 255, 0.9);
+  background: rgba(0, 168, 168, 0.08);
+}
+
+.cursor-ring.cursor-pressed {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-color: var(--accent-bright, #00d9ff);
+}
+
+/* Hide the native cursor while the custom one is active (desktop only).
+   !important also overrides inline cursor styles (e.g. cursor:pointer on cards).
+   Text fields keep the caret cursor for usability. */
+body.has-custom-cursor,
+body.has-custom-cursor *:not(input):not(textarea):not(select) {
+  cursor: none !important;
+}
+
+body.has-custom-cursor input,
+body.has-custom-cursor textarea {
+  cursor: text !important;
+}

@@ -1,0 +1,284 @@
+.navbar-container {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Frosted glass bar over the deep navy theme */
+  background: rgba(11, 17, 25, 0.72);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  padding: 0 60px;
+  height: 100px; /* DO NOT CHANGE — scroll-video sticky offsets depend on this */
+  border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.05));
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Scrolled state — glass deepens and lifts off the page */
+.navbar-scrolled {
+  background: rgba(8, 12, 19, 0.88);
+  border-bottom-color: var(--hairline-strong, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo img {
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+.navbar-logo a:hover img {
+  filter: drop-shadow(0 0 10px rgba(0, 168, 168, 0.5));
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 36px;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+
+/* Animated cyan underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent, #00a8a8), var(--accent-bright, #00d9ff));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Current page indicator */
+.nav-link-active {
+  color: #ffffff;
+}
+
+.nav-link-active::after {
+  transform: scaleX(1);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.dashboard-link-special {
+  background-color: var(--accent, #00a8a8);
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: white !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 168, 168, 0.2);
+}
+
+.dashboard-link-special:hover {
+  background-color: #008f8f;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 168, 168, 0.3);
+  opacity: 1 !important;
+}
+
+/* Hamburger Menu styles */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  /* Increase tap target */
+  background: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.15s ease;
+}
+
+/* Instant press feedback */
+.hamburger:active {
+  transform: scale(0.88);
+}
+
+.hamburger .bar {
+  width: 26px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+/* Tablet Menu (Triggers earlier to avoid link overlap) */
+@media screen and (max-width: 1024px) {
+  .navbar-container {
+    padding: 0 40px;
+    height: 80px; /* DO NOT CHANGE */
+  }
+
+  .navbar-logo img {
+    height: 40px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Slide with transform only (compositor thread), never `left` (layout).
+     No backdrop-filter here — re-blurring the page every frame of the slide
+     is what makes mobile menus janky; a near-opaque surface reads the same. */
+  .navbar-links {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(13, 20, 30, 0.98), rgba(9, 14, 21, 0.98));
+    width: 100%;
+    height: calc(100vh - 80px);
+    /* Full height below navbar */
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    gap: 30px;
+    transform: translateX(-100%);
+    visibility: hidden;
+    will-change: transform;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0.4s;
+    border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.05));
+    overflow-y: auto;
+  }
+
+  .navbar-links.active {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s;
+  }
+
+  /* Staggered link reveal once the panel slides in */
+  .navbar-links li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .navbar-links.active li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .navbar-links.active li:nth-child(1) { transition-delay: 0.1s; }
+  .navbar-links.active li:nth-child(2) { transition-delay: 0.15s; }
+  .navbar-links.active li:nth-child(3) { transition-delay: 0.2s; }
+  .navbar-links.active li:nth-child(4) { transition-delay: 0.25s; }
+  .navbar-links.active li:nth-child(5) { transition-delay: 0.3s; }
+  .navbar-links.active li:nth-child(6) { transition-delay: 0.35s; }
+  .navbar-links.active li:nth-child(n+7) { transition-delay: 0.4s; }
+
+  .nav-link {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  /* Hamburger Animation */
+  .hamburger.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* Mobile Screen */
+@media screen and (max-width: 768px) {
+  .navbar-container {
+    padding: 0 20px;
+    height: 70px; /* DO NOT CHANGE */
+  }
+
+  .navbar-logo img {
+    height: 36px;
+  }
+
+  .navbar-links {
+    top: 70px;
+    height: calc(100vh - 70px);
+  }
+}
+
+/* Very Small Phones (480px wide) */
+@media screen and (max-width: 480px) {
+  .navbar-container {
+    padding: 0 15px;
+    height: 60px; /* DO NOT CHANGE */
+    /* Less horizontal padding */
+  }
+
+  .navbar-logo img {
+    height: 32px;
+    /* Shrink logo slightly */
+    max-width: 200px;
+    /* Avoid overflowing width */
+  }
+
+  .navbar-links {
+    top: 60px;
+    height: calc(100vh - 60px);
+  }
+
+  .hamburger .bar {
+    width: 22px;
+    /* Slightly smaller hamburger */
+  }
+}
+
+/* index.css globally collapses transitions to 0.01ms under reduced motion;
+   keep the menu slide and link reveal working regardless. */
+@media screen and (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .navbar-links {
+    transition-duration: 0.4s, 0s !important;
+  }
+
+  .navbar-links li {
+    transition-duration: 0.3s !important;
+  }
+
+  .hamburger .bar {
+    transition-duration: 0.3s, 0.2s !important;
+  }
+}

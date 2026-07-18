@@ -1,0 +1,178 @@
+.aboutus-container {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 100px); /* Adjusts for the 100px navbar */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align horizontally to the left */
+  justify-content: flex-end; /* Align vertically to the bottom */
+  overflow: hidden;
+}
+
+.aboutus-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.aboutus-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%; /* Fades from bottom 60% of the video */
+  background: linear-gradient(to top, #0b1119 0%, rgba(11, 17, 25, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.aboutus-content {
+  position: relative;
+  z-index: 1;
+  text-align: left; /* Align text to the left */
+  padding: clamp(2rem, 5vw, 4rem); /* Generous padding from the edges */
+  max-width: 980px;
+}
+
+.aboutus-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.aboutus-subtitle {
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+  max-width: 720px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .aboutus-container {
+    min-height: calc(100vh - 70px);
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutus-container {
+    min-height: calc(100vh - 60px);
+  }
+
+  .aboutus-content {
+    padding: 1rem;
+  }
+}
+
+/* Details Section — deep navy with ambient glow (converted from white) */
+.aboutus-details-section {
+  min-height: 50vh;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(0, 168, 168, 0.06), transparent 60%),
+    var(--bg-deep);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(80px, 10vw, 150px) 4rem;
+  width: 100%;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.aboutus-details-content {
+  max-width: 860px;
+  width: 100%;
+  text-align: left;
+}
+
+.aboutus-details-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 600;
+  margin-bottom: 36px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+/* Cyan hairline accent under the heading */
+.aboutus-details-content h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  box-shadow: 0 0 14px rgba(0, 168, 168, 0.5);
+}
+
+.aboutus-details-content p {
+  line-height: 1.9;
+  color: var(--text-dim);
+  font-weight: 400;
+  font-size: 1.05rem;
+  margin-bottom: 1.75rem;
+}
+
+.aboutus-details-content p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .aboutus-details-section {
+    padding: 60px 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutus-details-section {
+    padding: 44px 1rem;
+  }
+}
+
+/* Vision & Mission Section */
+.aboutus-mission-vision-container {
+  width: 100%;
+  padding: clamp(80px, 10vw, 150px) 4rem;
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 100%, rgba(0, 217, 255, 0.04), transparent 60%),
+    var(--bg-deeper);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.aboutus-cards-wrapper {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .aboutus-mission-vision-container {
+    padding: 60px 2rem;
+  }
+  .aboutus-cards-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutus-mission-vision-container {
+    padding: 44px 1rem;
+  }
+}
